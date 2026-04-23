@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Dashboard</title>
+</head>
+
+<body>
+  <div class="grid grid-cols-[250px_1fr] min-h-screen">
+
+    <!-- Sidebar -->
+    <div class="p-5">
+      <h1 class="font-bold text-3xl">Sedap</h1>
+      <p class="text-gray-500 text-sm">Modern Admin Dashboard</p>
+
+      <div class="mt-5">
+        <ul class="space-y-4 text-gray-700">
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-house"></i> Dashboard</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-list"></i> Order List</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-receipt"></i> Order Detail</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-users"></i> Customer</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-chart-line"></i> Analytics</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-star"></i> Reviews</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-burger"></i> Foods</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-utensils"></i> Food Detail</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-user"></i> Customer Detail</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-calendar"></i> Calendar</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-comments"></i> Chat</li>
+          <li class="flex items-center gap-2 p-2 hover:bg-green-100 hover:text-green-500 cursor-pointer"><i class="fa-solid fa-wallet"></i> Wallet</li>
+        </ul>
+      </div>
+
+      <div class="bg-green-700 rounded-2xl p-4 opacity-80 mt-8 mb-8">
+        <p class="text-white px-4 py-3">Please organize your menus through button below!</p>
+        <button class="bg-white rounded-xl m-2 px-2 py-2">+Add Menus</button>
+      </div>
+
+      <div>
+        <h1 class="text-gray-600 mt-5 font-bold">Sedap Restaurant Admin Dashboard</h1>
+        <p class="text-gray-500">@2020 All Rights Reserved</p>
+      </div>
+
+      <div class="text-gray-500 mt-5">Made with by Peterdraw</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="bg-gray-100">
+
+      <!-- Navbar -->
+      <div class="m-5 flex justify-between items-center">
+        <div class="bg-white p-3 rounded-2xl shadow-md flex items-center w-full max-w-md">
+          <i class="fa-solid fa-search text-gray-400 mr-2"></i>
+          <input type="text" placeholder="Search here" class="outline-none w-full">
+        </div>
+
+        <div class="flex items-center gap-5">
+          <i class="fa-solid fa-bell text-gray-600 text-lg cursor-pointer"></i>
+          <i class="fa-solid fa-envelope text-gray-600 text-lg cursor-pointer"></i>
+          <i class="fa-solid fa-gear text-gray-600 text-lg cursor-pointer"></i>
+
+          <div class="flex items-center gap-2">
+            <p class="text-sm text-gray-600">Hello, Samantha</p>
+            <img src="./img.jpg" class="h-8 w-8 rounded-full">
+          </div>
+        </div>
+      </div>
+
+      <!-- Heading -->
+      <div class="flex justify-between items-center p-5">
+        <div>
+          <h1 class="font-bold text-gray-700 text-2xl">Dashboard</h1>
+          <p class="text-gray-500 mt-2">Hi Priya Welcome back to Sedap Admin!</p>
+        </div>
+
+        <div class="rounded-2xl shadow p-4 bg-white">
+          <h1>Filter Periode</h1>
+          <p>17 April 2020 - 21 May 2020</p>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 p-5">
+        <div class="bg-white shadow rounded-2xl p-5"><h1 class="text-2xl font-bold">75</h1><p>Total Orders</p></div>
+        <div class="bg-white shadow rounded-2xl p-5"><h1 class="text-2xl font-bold">357</h1><p>Total Delivered</p></div>
+        <div class="bg-white shadow rounded-2xl p-5"><h1 class="text-2xl font-bold">65</h1><p>Total Cancelled</p></div>
+        <div class="bg-white shadow rounded-2xl p-5"><h1 class="text-2xl font-bold">128</h1><p>Total Revenue</p></div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-5">
+        <div class="bg-white rounded-2xl shadow p-4">
+          <h1 class="font-bold mb-3">Pie Chart</h1>
+          <canvas id="pieChart" class="h-40 w-full"></canvas>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-4">
+          <h1 class="font-bold mb-3">Order Chart</h1>
+          <canvas id="lineChart" class="h-60 w-full"></canvas>
+        </div>
+      </div>
+
+      <!-- Revenue + Map -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-5">
+        <div class="bg-white rounded-2xl shadow p-5"><h1 class="font-bold text-2xl">Total Revenue</h1></div>
+        <div class="bg-white rounded-2xl shadow p-5"><h1 class="font-bold text-2xl">Customer Map</h1></div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="p-5">
+        <h1 class="font-bold text-2xl">Customer Review</h1>
+        <p class="text-gray-700">hey its your time</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-5">
+        <div class="bg-white rounded-2xl shadow p-5">
+          <img src="./img.jpg" class="h-8 w-8 rounded-full">
+          <h1 class="font-bold text-sm">Harry</h1>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quasi accusantium iure ad consequatur non in pariatur obcaecati sequi labore magni incidunt molestiae consequuntur laborum beatae officia maxime nihil, maiores sit.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-5">
+          <img src="./img.jpg" class="h-8 w-8 rounded-full">
+          <h1 class="font-bold text-sm">Laura</h1>
+          <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Ullam quisquam quidem quas debitis numquam rerum nihil. Dolore illum alias temporibus repellat accusantium ab, sed pariatur aliquid tenetur, dolores esse beatae!</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow p-5">
+          <img src="./img.jpg" class="h-8 w-8 rounded-full">
+          <h1 class="font-bold text-sm">Taylor</h1>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repudiandae officia, qui ea velit deleniti enim tenetur voluptate quae ut, ipsum doloremque quos dolorem tempora nisi sequi adipisci doloribus vel? Nulla.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Charts Script -->
+  <script>
+    window.onload = function () {
+
+      new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+          labels: ['Delivered', 'Cancelled', 'Pending'],
+          datasets: [{
+            data: [60, 25, 15],
+            backgroundColor: ['#22c55e', '#ef4444', '#f59e0b']
+          }]
+        }
+      });
+
+      new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May'],
+          datasets: [{
+            data: [10, 40, 25, 60, 45],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59,130,246,0.2)',
+            fill: true
+          }]
+        }
+      });
+
+    }
+  </script>
+
+</body>
+</html>
